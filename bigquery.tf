@@ -114,6 +114,17 @@ resource "google_bigquery_table" "aiven_cost_items" {
   }
 }
 
+resource "google_bigquery_table" "nais_billing_nav_cost_breakdown_aiven" {
+  dataset_id  = google_bigquery_dataset.nais_billing_nav.dataset_id
+  table_id    = "cost_breakdown_aiven"
+  description = "Monthly cost breakdown for Aiven"
+
+  view {
+    query          = file("views/nais_billing_nav/cost_breakdown_aiven.sql")
+    use_legacy_sql = false
+  }
+}
+
 resource "google_bigquery_table" "cost_breakdown_aiven_daily" {
   dataset_id  = google_bigquery_dataset.nais_billing_nav.dataset_id
   table_id    = "cost_breakdown_aiven_daily"
